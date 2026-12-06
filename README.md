@@ -21,6 +21,9 @@ Calendar types:
 All settings, including addresses and passwords, live in `config.toml`
 (start from `config.example.toml`). The code holds none of them.
 
+**Full manual** (setup, every setting, sign-ins, troubleshooting):
+[docs/MANUAL.md](docs/MANUAL.md).
+
 ## Ports
 
 | Host port | What | Who may reach it |
