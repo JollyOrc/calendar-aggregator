@@ -4,6 +4,8 @@ Merges several calendars into one calendar feed (ICS), e.g. for an e-ink
 display such as TRMNL. Every appointment shows only its title and time,
 nothing else. Runs as one Docker container, e.g. on a Synology NAS.
 
+This project was created as an exercise to learn how to use AI agents for coding. None of the code was written by hand. I am not a developer - use this at your own discretion.
+
 Calendar types:
 
 - **Exchange through Outlook on the web** (`ews`): you sign in once in a
@@ -118,6 +120,8 @@ Tests: `python3 -m venv .venv && .venv/bin/pip install icalendar recurring-ical-
 Test E3 checks that no shared file contains a value from your own
 `config.toml`.
 
-`seccomp_profile.json` is from Microsoft Playwright
-(github.com/microsoft/playwright, `utils/docker/seccomp_profile.json`,
-Apache License 2.0): Docker's default profile plus user namespaces.
+## Licence
+
+MIT, see [`LICENSE`](LICENSE). `seccomp_profile.json` is from Microsoft
+Playwright (Apache-2.0); it and the packages the image installs are listed in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
