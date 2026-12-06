@@ -98,16 +98,6 @@ Descriptions, places and attendees are never read. The feed link contains a
 random token (`data/feed-token`). Anyone with the link can read the feed. To
 change the link, delete that file and restart.
 
-## Upgrading from the first version
-
-- Move the CalDAV password from `data/<id>-password` into `config.toml`
-  (`password = "…"` in that calendar), then delete the file.
-- Add `status_password` (and, for a gateway, `signin_allowed_hosts`) to
-  `[general]`, and remove any `type = "synology"` calendar.
-- Rebuild the project. On its first start the container hands the files in
-  `data/` to the app user. Existing sign-ins should keep working; if a
-  calendar asks for a sign-in, sign in once more.
-
 ## Updating versions
 
 - Base image: new digest of `python:3.13-slim-trixie` in the `Dockerfile`.
