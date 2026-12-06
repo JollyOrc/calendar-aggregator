@@ -1,0 +1,70 @@
+# Calendar Aggregator settings. Copy this file to config.toml and fill it in.
+# config.toml holds addresses, IDs and passwords: keep it private, never share it.
+# After a change: restart the project.
+
+[general]
+timezone = "Europe/Berlin"
+feed_name = "My calendar"
+days_back = 7            # days before today in the feed
+days_ahead = 42          # days after today
+# The address your reverse proxy publishes the feed port (8090) under,
+# e.g. "https://calendar.example.org". Only used to show the full feed links.
+public_url = ""
+sign_in_reminders = true # put "⚠ Sign in again: …" into today when a sign-in has ended
+busy_label = "Busy"
+private_label = "Private"
+
+# Password for the status page (at least 8 characters). Your browser asks for it
+# once; any user name works.
+status_password = "change-me"
+# The status page answers under IP addresses and "localhost". If you open it
+# under a name (e.g. "nas.local"), add that name here.
+status_hosts = []
+
+# The sign-in browser may only open Microsoft's sign-in sites and the OWA address
+# below. Add your organisation's own sign-in sites here (a name also allows its
+# subdomains); blocked sites are listed on the status page.
+signin_allowed_hosts = ["example.org"]
+locale = "en-US"         # language of the sign-in pages
+browser_sandbox = true   # Chromium's sandbox; falls back to off if the server can't run it
+
+# Each calendar: id (lower-case, used in its feed link), name, type, privacy
+# ("titles" = title and time, "busy" = only "Busy" and time), optional prefix.
+
+# Exchange through Outlook on the web: you sign in once in the browser view; the
+# container keeps that session alive by checking every few minutes.
+[[source]]
+id = "work"
+name = "Work"
+type = "ews"
+owa_url = "https://mail.example.org/owa/"
+privacy = "titles"
+every_minutes = 5        # also keeps the session alive: keep it under the server's idle timeout
+
+# Microsoft 365 through your own Entra app registration (public client,
+# redirect URI http://localhost:8081, delegated Calendars.Read + offline_access).
+[[source]]
+id = "m365"
+name = "Microsoft 365"
+type = "graph"
+tenant_id = "00000000-0000-0000-0000-000000000000"
+client_id = "00000000-0000-0000-0000-000000000000"
+privacy = "titles"
+
+# CalDAV (e.g. Synology Calendar, Nextcloud), best with a read-only account.
+[[source]]
+id = "home"
+name = "Home"
+type = "caldav"
+url = "https://calendar.example.org/caldav/"
+username = "calendar-reader"
+password = "put-password-here"
+# calendars = ["Family"]   # optional: only these calendars (names as shown)
+privacy = "titles"
+
+# A published ICS address (no password).
+# [[source]]
+# id = "holidays"
+# name = "Holidays"
+# type = "ics"
+# url = "https://example.org/holidays.ics"

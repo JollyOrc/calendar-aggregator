@@ -1,0 +1,34 @@
+services:
+  calendar-aggregator:
+    build: .
+    container_name: calendar-aggregator
+    restart: unless-stopped
+    init: true                   # reaps the browser's child processes
+    ports:
+      - "8082:8081"              # status page + sign-ins (password): home network only, never publish
+      - "6081:6080"              # browser view, only while a sign-in is open: home network only
+      - "8090:8090"              # the feed: point the reverse proxy here
+    environment:
+      VNC_PUBLIC_PORT: "6081"    # the left port number of the browser-view line above
+      TZ: "Europe/Berlin"
+    volumes:
+      - ./data:/data                          # sessions, tokens, cache: keep private
+      - ./config.toml:/app/config.toml:ro     # calendars, addresses, passwords: keep private
+    # --- hardening ---------------------------------------------------------------------
+    read_only: true              # only /data and the temp folders below are writable
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+      - /var/lib/xkb:size=8m,mode=1777
+    shm_size: "1gb"              # Chromium needs more than Docker's 64 MB
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]   # only for start.sh to switch to the app user
+    security_opt:
+      - no-new-privileges:true
+    # Optional, only where the server's kernel supports seccomp (Synology's does not:
+    # Docker then refuses to start). It lets Chromium's sandbox work. To use it, add
+    # SYS_CHROOT to cap_add above and this line under security_opt:
+    #   - seccomp=./seccomp_profile.json
+    # (Playwright's profile, github.com/microsoft/playwright utils/docker/seccomp_profile.json:
+    # Docker's default plus user namespaces; it allows chroot only with SYS_CHROOT.)
+    mem_limit: 2g
+    pids_limit: 512

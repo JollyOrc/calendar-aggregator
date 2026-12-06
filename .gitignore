@@ -1,0 +1,8 @@
+data/*
+!data/README.txt
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+*.tmp
+config.toml
